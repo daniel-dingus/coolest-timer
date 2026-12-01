@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>coolest timer</title>
+
+  <style>
+    @keyframes hueSpin {
+  from{
+    filter: hue-rotate(180deg)
+  }
+  to{
+    filter: hue-rotate(-180deg)
+  }
+}
+
+@keyframes colorWheel {
+  0%{
+    color: green;
+    background-color: red;
+  }
+  20%{
+    color: orange;
+    background-color: blue;
+  }
+  33%{
+    color: yellow;
+    background-color: purple;
+  }
+  44%{
+    color: green;
+    background-color: red;
+  }
+  65%{
+    color: blue;
+    background-color: orange;
+  }
+  80%{
+    color: purple;
+    background-color: yellow;
+  }
+  100%{
+    color: magenta;
+    background: yellowgreen;
+  }
+}
+
+body {
+  font-family: sans-serif;
+}
+
+#timer {
+  display: flex;
+  width: 100%;
+  height: 5%;
+  align-items: center;
+  justify-content: center;
+  border-width: 5px;
+  border-color: #000000;
+  font-size: 35px;
+}
+
+#tStartButton { 
+  border-radius: 3px;
+}
+
+#tClearButton {
+  border-radius: 3px;
+}
+
+#temp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  
+}
+
+#bottomBar {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 7%;
+  border-radius: 3px;
+  background-color: #8e8e8e;
+}
+
+button {
+  border-radius: 10px;
+
+}
+
+button:hover {
+  background-color: #8e8e8e;
+
+}
+
+#unalive {
+  background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaIL4OE7R0sagd7gJtXe3fsUufT-vr5pTCT9lzHZauPZLNV2gs_fq5ec5g:https://stickerapp.com/cdn-assets/images/preview/2020/04/17/design-65720/template-sticker-300x300.png&s=10);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* СУКА БЛЯТЬ!!! */
+
+  </style>
+
+  
+</head>
+<body>
+  <!-- timer settings -->
+<div id="tSettings">
+  <h3>Timer Settings</h3>
+  <label for="tHour">Hours:</label>
+  <input type="number" id="tHour" name="tHour" min="0" max="72" /><br /><br />
+  <label for="tMin">Minutes:</label>
+  <input type="number" id="tMin" name="tMin" min="0" max="59" />
+  <br />
+  <br />
+</div>
+
+<hr />
+
+<button id="tStartButton" onclick="timeCount()">Start timer</button>
+<button id="tClearButton" onclick="clearTimer()">Clear timer</button>
+
+<!-- Timer -->
+<div id="timer">
+  <h1 id="tHourDisplay">--</h1>
+  <h1>:</h1>
+  <h1 id="tMinDisplay">--</h1>
+</div>
+
+<span id="temp"></span>
+
+<!-- Footer -->
+<div id="bottomBar">
+  <button id="themeSwap" onclick="themeSwap()">Theme</button>
+  <button id="deTemp" onclick="tempDisp()">Hide seconds</button>
+  <button id="unalive" onclick="exit()">Close Tab</button>
+</div>
+
+
+  <script>
+    console.log('Total Seconds will be logged here.');
+
+let tHour = document.getElementById('tHour');
+let tMin = document.getElementById('tMin');
+let temp = document.getElementById('temp');
+let hDisp = document.getElementById('tHourDisplay');
+let mDisp = document.getElementById('tMinDisplay');
+let timerDiv = document.getElementById('timer');
+let tStartButton = document.getElementById('tStartButton');
+let tClearButton = document.getElementById('tClearButton');
+let tSwap = document.getElementById("themeSwap");
+let deTemp = document.getElementById("deTemp");
+let unalive = document.getElementById("unalive");
+let body = document.body;
+let themeStatus = 1;
+let tempStatus = false;
+let clearT = false;
+
+function clearTimer() {
+  clearT = true;
+}
+
+function timeCount() {
+  // the actual time counting function
+  let hours = tHour.value;
+  let mins = tMin.value;
+
+  let totalSeconds = hours * 3600 + mins * 60;
+
+  let timer = setInterval(function () {
+    if (clearT == true) {
+      clearInterval(timer);
+      console.log('timer cleared');
+      clearT = false;
+      totalSeconds = 0;
+      temp.textContent = totalSeconds;
+      hours = null;
+      mins = null;
+      hDisp.innerHTML = '--';
+      mDisp.innerHTML = '--';
+      return;
+    }
+
+    totalSeconds--;
+
+    let hoursCalc = Math.floor(totalSeconds / 3600);
+    let minsCalc = Math.floor((totalSeconds % 3600) / 60);
+
+    hDisp.textContent = String(hoursCalc).padStart(2, '0');
+    mDisp.textContent = String(minsCalc).padStart(2, '0');
+
+    console.log(totalSeconds);
+    temp.textContent = totalSeconds;
+
+    if (totalSeconds <= 0) {
+      clearInterval(timer);
+      temp.innerHTML = 'Timer ended';
+    }
+  }, 1000);
+
+  return totalSeconds;
+}
+
+function tempDisp() {
+  // Toggle for total seconds
+  if (tempStatus == false) {
+    temp.style.display = 'none';
+    tempStatus = true;
+    console.log('seconds [temp] hidden');
+  } else if (tempStatus == true) {
+    temp.style.display = 'flex';
+    tempStatus = false;
+    console.log('seconds [temp] are visible');
+  }
+}
+
+function themeSwap() {
+  if (themeStatus == 1) {
+    // dark theme
+    body.style.backgroundColor = 'black';
+    body.style.color = 'white';
+    timerDiv.style.animation = 'none';
+    timerDiv.style.color = 'white';
+    temp.style.color = 'white';
+    temp.style.animation = 'none';
+    tStartButton.style.animation = 'none';
+    tClearButton.style.animation = 'none';
+
+    themeStatus = 2;
+    console.log('theme switched to dark');
+  } else if (themeStatus == 2) {
+    // light theme
+    body.style.backgroundColor = 'white';
+    body.style.color = 'black';
+    timerDiv.style.animation = 'none';
+    timerDiv.style.color = 'black';
+    temp.style.color = 'black';
+    temp.style.animation = 'none';
+    tStartButton.style.animation = 'none';
+    tClearButton.style.animation = 'none';
+
+    themeStatus = 3;
+    console.log('theme switched to light');
+  } else if (themeStatus == 3) {
+    // "disco" theme
+    body.style.backgroundColor = 'black';
+    body.style.color = 'white';
+    timerDiv.style.color = 'red';
+    timerDiv.style.animation = 'hueSpin 3s linear infinite';
+    temp.style.color = 'red';
+    temp.style.animation = 'hueSpin 1s linear infinite';
+    tStartButton.style.animation = 'colorWheel 5s step-start infinite';
+    tClearButton.style.animation = 'colorWheel 5s step-end infinite';
+
+    themeStatus = 1;
+    console.log('theme switched to fancy');
+  }
+
+  return 0;
+}
+
+function exit() {
+  console.log('goodbye!');
+  window.close();
+
+  return null;
+}
+
+  </script>
+</body>
+</html>
